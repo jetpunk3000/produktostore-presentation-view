@@ -1,5 +1,5 @@
 /* Optional iPhone/Safari offline support when served over HTTPS. */
-const CACHE = 'produktostore-presentation-v4';
+const CACHE = 'produktostore-presentation-v5';
 const ENTRY = new URL('./presentation.html', self.location.href).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
@@ -14,12 +14,20 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
-  if (url.pathname !== new URL(ENTRY).pathname) return;
+  const path = new URL(ENTRY).pathname;
+  if (url.pathname !== path && url.pathname !== path.replace(/\.html$/, '')) return;
   event.respondWith(caches.open(CACHE).then(async cache => {
-    const cached = await cache.match(ENTRY);
-    if (cached) return cached;
-    const response = await fetch(event.request);
-    if (response.ok) await cache.put(ENTRY, response.clone());
-    return response;
+    try {
+      const response = await fetch(event.request, {cache: 'no-cache'});
+      if (response.ok) {
+        await cache.put(ENTRY, response.clone());
+        return response;
+      }
+      return (await cache.match(ENTRY)) || response;
+    } catch (error) {
+      const saved = await cache.match(ENTRY);
+      if (saved) return saved;
+      throw error;
+    }
   }));
 });
