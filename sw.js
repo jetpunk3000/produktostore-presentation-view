@@ -1,5 +1,5 @@
 /* Optional iPhone/Safari offline support when served over HTTPS. */
-const CACHE = 'produktostore-presentation-v3';
+const CACHE = 'produktostore-presentation-v4';
 const ENTRY = new URL('./presentation.html', self.location.href).href;
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE)
