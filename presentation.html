@@ -102,20 +102,32 @@
 
 #stage[data-scene="6"] #timeline,#stage.warping #timeline{visibility:hidden}
 #session-space{position:absolute;inset:0;padding:40px 72px 65px;color:#f1eee7;background:radial-gradient(ellipse at 76% 3%,#293b41,transparent 49%),radial-gradient(ellipse at 5% 94%,#483629,transparent 55%),#11191e;--signal:#83d8ed}
-.session-heading{display:flex;align-items:baseline;justify-content:space-between;margin:0 7px 28px}
+.session-heading{margin:0 7px 28px}
 .session-heading h2{font-size:104px;line-height:1;letter-spacing:-7px}
-.session-heading span{font:500 36px/1.1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;color:#c5cece;letter-spacing:-1.3px}
 .session-shell{height:652px;border-radius:22px;padding:2px;overflow:hidden;background:linear-gradient(135deg,#a3a29c,#535e60 20%,#232d33 45%,#7a8587 85%,#42494a);box-shadow:0 30px 65px #05080aba,0 3px 5px #000;transform:perspective(3000px) rotateX(2deg) rotateY(-1.7deg)}
 .session-titlebar{display:flex;align-items:center;gap:25px;height:60px;padding:0 29px;color:#c9cecb;border-radius:20px 20px 0 0;background:linear-gradient(#282e32,#1d2428);font:21px ui-monospace,monospace}
 .window-lights{display:flex;gap:10px}.window-lights i{width:12px;height:12px;background:#e18877;border-radius:50%}.window-lights i:nth-child(2){background:#dfba76}.window-lights i:nth-child(3){background:#96bd91}
 .session-online{margin-left:auto;color:#9fc5aa}
 .session-body{height:calc(100% - 60px);display:grid;grid-template-columns:44% 1fr;border-radius:0 0 20px 20px;overflow:hidden;background:#10171b}
-#session-panes{display:grid;grid-template:repeat(8,minmax(0,1fr)) / repeat(6,minmax(0,1fr));gap:6px;padding:22px;background:#141c20;border-right:1px solid #394247}
-.session-pane{position:relative;overflow:hidden;padding:5px 8px;border-radius:4px;border:1px solid #364147;background:linear-gradient(125deg,#232d32,#1c252a);font:500 18px/1.15 ui-monospace,monospace;color:#aabbbd;transition:background-color .3s}
-.session-pane b{font:inherit}.session-pane small{display:block;position:absolute;left:8px;right:4px;bottom:16px;color:#b4c8c7;white-space:nowrap;overflow:hidden;font:500 13px/1 ui-monospace,monospace}.session-pane.sender small,.session-pane.receiver small{color:var(--signal)}.session-pane i,.session-pane s{position:absolute;left:8px;height:2px;background:#71898a;width:var(--run);bottom:16px}.session-pane s{bottom:9px;width:calc(var(--run)*.63);opacity:.6}
-.session-pane:nth-child(4n+1) i{background:#b49e76}.session-pane:nth-child(4n+3) i{background:#8f85a7}
-.session-pane.sender,.session-pane.receiver{color:#fff1dc;border-color:var(--signal);box-shadow:inset 3px 0 var(--signal);background:#304047}
-.session-pane.sender:after,.session-pane.receiver:after{content:'↑';position:absolute;right:7px;top:3px;color:var(--signal);font-size:21px}.session-pane.receiver:after{content:'↓'}
+#session-panes{position:relative;isolation:isolate;overflow:hidden;border-right:1px solid #394247;background:radial-gradient(ellipse at center,#233035 0,transparent 68%),#151d21}
+#session-links{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--signal)}
+.side-rails{fill:none;stroke:#36464b;stroke-width:1.4}
+.peer-traffic path{fill:none;stroke:#a5c7ca;stroke-width:2.8;stroke-linecap:round;stroke-dasharray:.13 1;opacity:0}
+.scene.active .peer-traffic path{animation:peer-traffic 6s linear infinite;animation-delay:var(--lag)}
+@keyframes peer-traffic{0%{stroke-dashoffset:.13;opacity:0}4%{opacity:.8}22%,100%{stroke-dashoffset:-1;opacity:0}}
+.thread-rail{fill:none;stroke:#4b6268;stroke-width:2}
+#session-signal{fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+#session-packet{fill:currentColor}
+.packet-halo{opacity:.17}.packet-core{fill:#fffcf0}
+#session-panes.delivered .packet-halo{opacity:.29}
+.session-pane{position:absolute;transform:translate(-50%,-50%);width:25%;height:15.55556%;padding:12px 12px 9px;border:1px solid #465257;border-radius:7px;background:linear-gradient(130deg,#293338,#1c2529);box-shadow:0 3px 8px #070d1038;color:#c2cdce;font:500 20px/1.15 ui-monospace,monospace}
+.session-pane b{display:block;font:inherit;white-space:nowrap;letter-spacing:-.8px}
+.session-pane small{display:block;margin-top:8px;font:15px/1 ui-monospace,monospace;white-space:nowrap;color:#96a9ab}
+.session-pane s{position:absolute;left:12px;bottom:12px;width:var(--run);height:2px;background:#65797c;opacity:.65}
+.session-pane.sender,.session-pane.receiver{color:#f4f2e9;border-color:var(--signal)}
+.session-pane.sender,.delivered .session-pane.receiver{background:linear-gradient(120deg,#2d3d42,#222d32);box-shadow:inset 3px 0 var(--signal),0 3px 10px #080d0f55}
+.session-pane.sender small,.delivered .session-pane.receiver small{color:var(--signal)}
+.session-pane.sender s,.session-pane.receiver s{background:var(--signal)}
 .session-thread{padding:30px 41px 27px;display:flex;flex-direction:column;background:radial-gradient(ellipse at 70% 50%,#1a252a,transparent 78%),#131a1f}
 .thread-channel{font:600 34px/1.2 ui-monospace,monospace;letter-spacing:-1px}.thread-channel span,.thread-channel i{font-style:normal;color:#8e9c9f}
 .thread-previous,.thread-current{margin-top:27px;border-left:3px solid #536265;padding-left:25px}
@@ -167,13 +179,29 @@
  <div class="copy era-copy"><h2>2014<small>iPhone 6</small></h2><div class="era-facts"><div>Никаких Stories.<span>ПОЯВЯТСЯ В 2016</span></div><div>Никакого TikTok.<span>МИРОВОЙ ЗАПУСК — 2017</span></div></div></div>
  <div class="iphone6"><div class="iphone-screen"><div class="iphone-time">9:41</div><div class="iphone-day">Tuesday, September 9</div><div class="ios-icons"><div class="ios-icon">☎</div><div class="ios-icon">9</div><div class="ios-icon">◎</div><div class="ios-icon">✉</div><div class="ios-icon">♫</div><div class="ios-icon">✦</div><div class="ios-icon">◉</div><div class="ios-icon">☁</div></div></div></div><div class="iphone-caption">iPHONE 6 / 4.7 INCHES / 2014</div><div class="era-track">TIME CAPSULE — THE WORLD BEFORE</div>
 </section>
-<section class="scene" data-scene="6" aria-label="Конец 2026: 48 агентов работают параллельно">
+<section class="scene" data-scene="6" aria-label="Конец 2026: агенты передают задачу между сессиями">
  <div id="session-space">
-   <header class="session-heading"><h2>2026</h2><span>48 сессий</span></header>
+   <header class="session-heading"><h2>2026</h2></header>
    <div class="session-shell">
      <header class="session-titlebar"><span class="window-lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/work/checkout</span><span class="session-online">● online</span></header>
      <div class="session-body">
-       <div id="session-panes" aria-label="48 параллельных терминальных сессий"></div>
+       <div id="session-panes" role="group" aria-label="Терминальные сессии">
+         <svg id="session-links" viewBox="0 0 600 540" preserveAspectRatio="none" aria-hidden="true">
+           <path class="side-rails" d="M175 94H225 M375 94H425 M500 136V228 M500 312V404 M425 446H375 M225 446H175 M100 404V312 M100 228V136"/>
+           <g class="peer-traffic">
+             <path pathLength="1" style="--lag:0s" d="M175 94H225"/>
+             <path pathLength="1" style="--lag:-3s" d="M500 136V228"/>
+             <path pathLength="1" style="--lag:-1.5s" d="M425 446H375"/>
+             <path pathLength="1" style="--lag:-4.5s" d="M100 404V312"/>
+           </g>
+           <path class="thread-rail" d="M300 136 Q300 270 425 270"/>
+           <path class="thread-rail" d="M425 270 Q300 270 300 404"/>
+           <path class="thread-rail" d="M300 404 Q300 270 175 270"/>
+           <path class="thread-rail" d="M175 270 Q300 270 300 136"/>
+           <path id="session-signal" pathLength="1"/>
+           <g id="session-packet"><circle class="packet-halo" r="13"/><circle r="6"/><circle class="packet-core" r="3"/></g>
+         </svg>
+       </div>
        <div class="session-thread">
          <div class="thread-channel"><span>#</span> checkout <i> / retry</i></div>
          <div class="thread-previous"><b id="previous-route"></b><p id="previous-line"></p></div>
@@ -249,42 +277,59 @@ const sessionTraffic = (() => {
   const pad = n => String(n).padStart(2, '0');
   const selector = id => document.getElementById(id);
   const grid = selector('session-panes');
-  const outputs=['❯ git diff','✓ 2 tests','❯ rg retry','± 8 lines','❯ build','✓ ready','❯ git log','⠂ run ci','❯ npm test'];
-  const tiles = Array.from({length:48}, (_, i) => {
-    const pane = document.createElement('div');
-    pane.className = 'session-pane';
-    pane.innerHTML = '<b>'+pad(i+1)+'</b><small>'+outputs[i%outputs.length]+'</small><s></s>';
-    pane.style.setProperty('--run', (20 + (i*17)%56) + '%');
+  // The four sessions in the checkout thread sit around one open channel.
+  // The other four are still visible as working terminals.
+  const sessions = [
+    [2,'api',100,94,'❯ npm run dev'], [3,'triage',300,94,'❯ rg retry'], [5,'logs',500,94,'❯ tail -f'],
+    [32,'test',100,270,'❯ run tests'], [7,'trace',500,270,'❯ read log'],
+    [24,'review',100,446,'❯ git diff'], [18,'patch',300,446,'❯ apply fix'], [41,'build',500,446,'❯ build']
+  ];
+  const tiles = new Map();
+  for (const [id,name,x,y,command] of sessions) {
+    const pane=document.createElement('div');
+    pane.className='session-pane';
+    pane.style.left=x/600*100+'%';
+    pane.style.top=y/540*100+'%';
+    pane.style.setProperty('--run',(23+id*11%52)+'%');
+    pane.innerHTML='<b>'+name+'-'+pad(id)+'</b><small>'+command+'</small><s></s>';
     grid.append(pane);
-    return pane;
-  });
-  let lastBeat = -1, lastTick = -1;
+    tiles.set(id,pane);
+  }
+
+  const rails=[...grid.querySelectorAll('.thread-rail')];
+  const signal=selector('session-signal'), packet=selector('session-packet');
+  const progressBar=selector('delivery-trace'), status=selector('send-state');
+  let lastBeat=-1, lastProgress=-1, signalLength=0;
   function workspace(seconds) {
-    const tick = Math.floor(seconds*8), beat = Math.floor(seconds/4.8);
-    if(tick===lastTick) return;
-    lastTick=tick;
+    const beat=Math.floor(seconds/4.8), index=beat%steps.length, task=steps[index];
     if(beat!==lastBeat) {
-      lastBeat=beat;
-      const task=steps[beat%4], previous=steps[(beat+3)%4];
+      lastBeat=beat;lastProgress=-1;
+      const previous=steps[(index+steps.length-1)%steps.length];
       selector('session-space').style.setProperty('--signal',task.color);
       selector('send-route').textContent=task.name+'-'+pad(task.from)+'  →  '+task.next+'-'+pad(task.to);
       selector('send-line').textContent=task.message;
-      selector('previous-route').textContent=beat%4===0?'monitor  →  triage-03':previous.name+'-'+pad(previous.from)+'  →  '+previous.next+'-'+pad(previous.to);
-      selector('previous-line').textContent=beat%4===0?'Клиент видит два платежа.':previous.message;
+      selector('previous-route').textContent=index===0?'monitor  →  triage-03':previous.name+'-'+pad(previous.from)+'  →  '+previous.next+'-'+pad(previous.to);
+      selector('previous-line').textContent=index===0?'Клиент видит два платежа.':previous.message;
       selector('run-command').textContent='❯ '+task.command;
-      tiles.forEach((tile,i)=>{
-        tile.classList.toggle('sender',i+1===task.from);
-        tile.classList.toggle('receiver',i+1===task.to);
-      });
+      for(const [id,tile] of tiles) {
+        tile.classList.toggle('sender',id===task.from);
+        tile.classList.toggle('receiver',id===task.to);
+      }
+      signal.setAttribute('d',rails[index].getAttribute('d'));
+      signalLength=signal.getTotalLength();
     }
-    const phase=seconds/4.8%1;
-    selector('delivery-trace').style.setProperty('--sent', Math.min(1,phase*1.85));
-    selector('send-state').textContent=phase<.44?'передача':'получено';
-    if(tick%3===0) {
-      const tile=tiles[(tick*7+8)%48];
-      tile.querySelector('small').textContent=outputs[(tick+Math.floor(tick/48))%outputs.length];
-      tile.style.setProperty('--run',(24+(tick*13)%65)+'%');
-    }
+    const phase=seconds/4.8-beat;
+    const progress=Math.min(1,Math.max(0,(phase-.08)/.54));
+    if(progress===lastProgress)return;
+    lastProgress=progress;
+    const distance=progress*progress*(3-2*progress);
+    const point=signal.getPointAtLength(distance*signalLength);
+    packet.setAttribute('transform','translate('+point.x+' '+point.y+')');
+    signal.style.strokeDashoffset=String(1-distance);
+    progressBar.style.setProperty('--sent',distance);
+    grid.classList.toggle('delivered',progress===1);
+    const caption=progress===1?'получено':'передача';
+    if(status.textContent!==caption)status.textContent=caption;
   }
 
   const display=selector('desk-display').getContext('2d'), photo=selector('studio-photo');
@@ -416,7 +461,7 @@ const meta=[
  ['Листаем назад',2026.92,'2026 → 2014','01 / REWIND'],
  ['Первая вывеска',2014.52,'ИЮЛЬ 2014','01 / THE BEGINNING'],
  ['Мир в 2014',2014.7,'2014','02 / TIME CAPSULE'],
- ['48 агентов',2026.92,'ДЕКАБРЬ 2026','03 / PARALLEL FUTURE'],
+ ['Агенты за работой',2026.92,'ДЕКАБРЬ 2026','03 / PARALLEL FUTURE'],
  ['Сеть инструментов',2026.92,'ДЕКАБРЬ 2026','03 / INTELLIGENCE NETWORK'],
  ['Моя инфраструктура',2026.92,'ДЕКАБРЬ 2026','03 / CONNECTED MACHINES'],
  ['Нас было трое',2024.67,'СЕНТЯБРЬ 2024','04 / THREE PEOPLE'],
