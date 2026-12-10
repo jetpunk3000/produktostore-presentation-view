@@ -270,9 +270,9 @@
 const sessionTraffic = (() => {
   const steps = [
     {from: 3, to: 7, name: 'triage', next: 'trace', message: 'Проверь повтор оплаты.', command: 'rg request_id checkout.log', result: 'retry #2  ·  HTTP 200', color: '#83d8ed'},
-    {from: 7, to: 18, name: 'trace', next: 'patch', message: 'Нашёл два списания.', command: 'git diff checkout/retry.ts', result: 'same request_id  ×  2', color: '#ffad78'},
+    {from: 7, to: 18, name: 'trace', next: 'patch', message: 'Нашёл баг', command: 'git diff checkout/retry.ts', result: 'same request_id  ×  2', color: '#ffad78'},
     {from: 18, to: 32, name: 'patch', next: 'test', message: 'Добавил проверку ключа.', command: 'test checkout --retry', result: 'retry.ts  +8  −2', color: '#c2aeff'},
-    {from: 32, to: 3, name: 'test', next: 'triage', message: 'Повторил. Списание одно.', command: 'git status --short', result: '2 requests  ·  1 charge', color: '#a7df93'},
+    {from: 32, to: 3, name: 'test', next: 'triage', message: 'Исправил баг', command: 'git status --short', result: '2 requests  ·  1 charge', color: '#a7df93'},
   ];
   const pad = n => String(n).padStart(2, '0');
   const selector = id => document.getElementById(id);
